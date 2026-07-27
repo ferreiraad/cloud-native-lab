@@ -35,6 +35,14 @@ validate: ## Validate Kubernetes manifests
 .PHONY: lint
 lint: lint-markdown lint-yaml lint-shell ## Run all linters
 
+.PHONY: docs-serve
+docs-serve: ## Serve the MkDocs site locally
+	@bash scripts/docs-serve.sh
+
+.PHONY: docs-build
+docs-build: ## Build the MkDocs site in strict mode
+	@python3 -m mkdocs build --strict
+
 .PHONY: lint-markdown
 lint-markdown: ## Lint Markdown files
 	@echo "Linting Markdown files..."
@@ -57,7 +65,7 @@ lint-yaml: ## Lint YAML files
 lint-shell: ## Lint Bash scripts with ShellCheck
 	@echo "Linting shell scripts..."
 	@if command -v shellcheck >/dev/null 2>&1; then \
-	  find scripts -name '*.sh' -exec shellcheck {} +; \
+	  find . -name '*.sh' -not -path './.git/*' -exec shellcheck {} +; \
 	else \
 	  echo "  shellcheck not installed, skipping"; \
 	fi

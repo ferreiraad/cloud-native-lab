@@ -7,8 +7,10 @@ namespace: kustomize-dev
 resources:
   - ../../bases/sample-web
 
-commonLabels:
-  environment: development
+labels:
+  - pairs:
+      environment: development
+    includeSelectors: true
 
 replicas:
   - name: sample-web

@@ -45,7 +45,7 @@ print_header
 
 echo "Core tools (required):"
 check_tool "Docker"    "docker"    "docker --version | head -1"            "true"
-check_tool "kubectl"   "kubectl"   "kubectl version --client --short 2>/dev/null | head -1" "true"
+check_tool "kubectl"   "kubectl"   "kubectl version --client 2>/dev/null | head -1" "true"
 check_tool "Kind"      "kind"      "kind --version"                        "true"
 check_tool "Git"       "git"       "git --version"                         "true"
 check_tool "Bash"      "bash"      "bash --version | head -1"              "true"

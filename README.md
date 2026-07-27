@@ -7,7 +7,33 @@ development.
 
 > **Repository description:**
 > Hands-on cloud-native labs for Kubernetes, Linux, containers, Go, observability,
-> GitOps, security, CNCF technologies, and CKAD/CKA certification preparation.
+> GitOps, security, CNCF technologies, and the Kubestronaut certification journey.
+
+![Cloud Native Lab path through the five Kubestronaut certifications][kubestronaut-journey]
+
+[kubestronaut-journey]: docs/diagrams/kubestronaut-journey.svg
+
+The Kubestronaut path combines cloud-native foundations, application
+development, cluster administration, and Kubernetes security. The suggested
+learning sequence is **KCNA → CKAD → CKA → KCSA → CKS**, although CNCF does not
+require the exams to be completed in that order. To earn Kubestronaut
+recognition, all five certifications must be active at the same time.
+
+The status labels in the diagram describe the content available in this
+repository. They do not represent an individual's certification status.
+
+For requirements, renewal planning, ethical exam preparation, and official
+sources, read the [complete Kubestronaut learning path](docs/certifications/kubestronaut.md).
+
+Long-form documentation is built with MkDocs:
+
+```bash
+./scripts/docs-serve.sh
+# or: make docs-serve
+```
+
+The script creates `.venv-docs` and installs the pinned dependencies
+automatically on first use.
 
 ---
 
@@ -26,8 +52,11 @@ lightweight, with each lab being small, focused, and reproducible.
 
 ## Objectives
 
+- Prepare for the five certifications required for **Kubestronaut** recognition
+- Build foundation tracks for **KCNA** and **KCSA**
 - Prepare for the **Certified Kubernetes Application Developer (CKAD)** exam
-- Prepare later for **CKA** (Certified Kubernetes Administrator) and **CKS** (Certified Kubernetes Security Specialist)
+- Prepare later for **CKA** (Certified Kubernetes Administrator) and **CKS**
+  (Certified Kubernetes Security Specialist)
 - Practise Kubernetes application development and administration
 - Build Custom Resource Definitions (CRDs)
 - Develop controllers and Operators
@@ -45,7 +74,7 @@ lightweight, with each lab being small, focused, and reproducible.
 
 ```text
 cloud-native-lab/
-├── certifications/      # Certification preparation (CKAD, CKA, CKS)
+├── certifications/      # Kubestronaut certification preparation
 ├── kubernetes-labs/     # General Kubernetes exercises
 ├── go-labs/             # Go code for Kubernetes tooling
 ├── linux-labs/          # Linux administration exercises
@@ -70,6 +99,7 @@ cloud-native-lab/
 
 ```text
 - [x] Repository foundation
+- [ ] KCNA preparation
 - [ ] CKAD application design and build
 - [ ] CKAD application deployment
 - [ ] CKAD observability and maintenance
@@ -77,6 +107,7 @@ cloud-native-lab/
 - [ ] CKAD services and networking
 - [ ] CKAD mock exams
 - [ ] CKA preparation
+- [ ] KCSA preparation
 - [ ] CKS preparation
 - [ ] Kubernetes Operators with Go
 ```
@@ -85,11 +116,16 @@ cloud-native-lab/
 
 ## Certification Tracks
 
-| Track | Status    | Directory                            |
-|-------|-----------|--------------------------------------|
-| CKAD  | In Progress | [certifications/ckad/](certifications/ckad/) |
-| CKA   | Planned   | [certifications/cka/](certifications/cka/)   |
-| CKS   | Planned   | [certifications/cks/](certifications/cks/)   |
+| Track | Status | Directory |
+|-------|--------|-----------|
+| KCNA | Foundation | [certifications/kcna/](certifications/kcna/) |
+| CKAD | In Progress | [certifications/ckad/](certifications/ckad/) |
+| CKA | Planned | [certifications/cka/](certifications/cka/) |
+| KCSA | Foundation | [certifications/kcsa/](certifications/kcsa/) |
+| CKS | Planned | [certifications/cks/](certifications/cks/) |
+
+> Certification requirements evolve. Confirm the current path in the official
+> [CNCF Kubestronaut FAQ](https://www.cncf.io/training/kubestronaut/kubestronaut-faq/).
 
 ---
 

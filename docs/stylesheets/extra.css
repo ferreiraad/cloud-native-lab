@@ -1,0 +1,15 @@
+:root {
+  --md-primary-fg-color: #173b70;
+  --md-primary-fg-color--light: #2e67ad;
+  --md-primary-fg-color--dark: #0b2346;
+  --md-accent-fg-color: #168fc2;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 215;
+}
+
+.md-typeset img[src$="kubestronaut-journey.svg"] {
+  border-radius: 0.8rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
+}

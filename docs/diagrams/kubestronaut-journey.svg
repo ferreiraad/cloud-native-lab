@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120" role="img" aria-labelledby="title description">
+  <title id="title">Cloud Native Lab Kubestronaut learning journey</title>
+  <desc id="description">
+    A vertical learning path through KCNA, CKAD, CKA, KCSA, and CKS. The lower
+    section explains in separate rows that learners should practise, pass all
+    five exams, and keep all five credentials active. Repository status is
+    foundation planned for KCNA and KCSA, CKAD in progress, and CKA and CKS planned.
+  </desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07162f"/>
+      <stop offset="1" stop-color="#13335f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5bd1ff"/>
+      <stop offset="1" stop-color="#b88cff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#020817" flood-opacity=".45"/>
+    </filter>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .h1 { font-size: 40px; font-weight: 700; fill: #fff; }
+      .lead { font-size: 19px; fill: #c3d1e8; }
+      .step { font-size: 17px; font-weight: 700; fill: #07162f; }
+      .code { font-size: 27px; font-weight: 800; fill: #fff; }
+      .name { font-size: 16px; font-weight: 600; fill: #e9f1ff; }
+      .copy { font-size: 15px; fill: #b9c8df; }
+      .status { font-size: 12px; font-weight: 700; letter-spacing: .7px; }
+      .section { font-size: 22px; font-weight: 700; fill: #fff; }
+      .row-title { font-size: 17px; font-weight: 700; fill: #eef4ff; }
+      .row-copy { font-size: 15px; fill: #bdcbe1; }
+      .note { font-size: 14px; fill: #aebed7; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1120" rx="28" fill="url(#bg)"/>
+  <circle cx="1275" cy="90" r="190" fill="#3178e8" opacity=".10"/>
+  <circle cx="75" cy="1040" r="210" fill="#a06de6" opacity=".08"/>
+
+  <text x="70" y="76" class="h1">Cloud Native Lab → Kubestronaut</text>
+  <text x="70" y="111" class="lead">One learning path, five active Kubernetes certifications, practical skills at every stage.</text>
+
+  <path d="M150 200 H1250" stroke="url(#line)" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+
+  <!-- Five compact stages with fixed-width text areas -->
+  <g transform="translate(50 150)" filter="url(#shadow)">
+    <rect width="240" height="248" rx="22" fill="#102d52" stroke="#6f86a8" stroke-width="2"/>
+    <circle cx="40" cy="42" r="22" fill="#5bd1ff"/><text x="40" y="48" text-anchor="middle" class="step">1</text>
+    <rect x="116" y="25" width="102" height="26" rx="13" fill="#334966"/>
+    <text x="167" y="43" text-anchor="middle" class="status" fill="#d5dfed">FOUNDATION</text>
+    <text x="22" y="93" class="code">KCNA</text>
+    <text x="22" y="123" class="name">Cloud-native foundations</text>
+    <text x="22" y="154" class="copy">Kubernetes fundamentals</text>
+    <text x="22" y="178" class="copy">Containers and orchestration</text>
+    <text x="22" y="202" class="copy">CNCF landscape basics</text>
+  </g>
+
+  <g transform="translate(315 150)" filter="url(#shadow)">
+    <rect width="240" height="248" rx="22" fill="#123b66" stroke="#5bd1ff" stroke-width="3"/>
+    <circle cx="40" cy="42" r="22" fill="#5bd1ff"/><text x="40" y="48" text-anchor="middle" class="step">2</text>
+    <rect x="105" y="25" width="113" height="26" rx="13" fill="#155477"/>
+    <text x="161" y="43" text-anchor="middle" class="status" fill="#9ee4ff">IN PROGRESS</text>
+    <text x="22" y="93" class="code">CKAD</text>
+    <text x="22" y="123" class="name">Application development</text>
+    <text x="22" y="154" class="copy">Workloads and configuration</text>
+    <text x="22" y="178" class="copy">Delivery and observability</text>
+    <text x="22" y="202" class="copy">Services and debugging</text>
+  </g>
+
+  <g transform="translate(580 150)" filter="url(#shadow)">
+    <rect width="240" height="248" rx="22" fill="#102d52" stroke="#6f86a8" stroke-width="2"/>
+    <circle cx="40" cy="42" r="22" fill="#7890b3"/><text x="40" y="48" text-anchor="middle" class="step">3</text>
+    <rect x="132" y="25" width="86" height="26" rx="13" fill="#334966"/>
+    <text x="175" y="43" text-anchor="middle" class="status" fill="#d5dfed">PLANNED</text>
+    <text x="22" y="93" class="code">CKA</text>
+    <text x="22" y="123" class="name">Cluster administration</text>
+    <text x="22" y="154" class="copy">Architecture and lifecycle</text>
+    <text x="22" y="178" class="copy">Networking and storage</text>
+    <text x="22" y="202" class="copy">Cluster troubleshooting</text>
+  </g>
+
+  <g transform="translate(845 150)" filter="url(#shadow)">
+    <rect width="240" height="248" rx="22" fill="#102d52" stroke="#6f86a8" stroke-width="2"/>
+    <circle cx="40" cy="42" r="22" fill="#b88cff"/><text x="40" y="48" text-anchor="middle" class="step">4</text>
+    <rect x="116" y="25" width="102" height="26" rx="13" fill="#334966"/>
+    <text x="167" y="43" text-anchor="middle" class="status" fill="#d5dfed">FOUNDATION</text>
+    <text x="22" y="93" class="code">KCSA</text>
+    <text x="22" y="123" class="name">Security foundations</text>
+    <text x="22" y="154" class="copy">Threats and controls</text>
+    <text x="22" y="178" class="copy">Platform security</text>
+    <text x="22" y="202" class="copy">Compliance concepts</text>
+  </g>
+
+  <g transform="translate(1110 150)" filter="url(#shadow)">
+    <rect width="240" height="248" rx="22" fill="#102d52" stroke="#6f86a8" stroke-width="2"/>
+    <circle cx="40" cy="42" r="22" fill="#b88cff"/><text x="40" y="48" text-anchor="middle" class="step">5</text>
+    <rect x="132" y="25" width="86" height="26" rx="13" fill="#334966"/>
+    <text x="175" y="43" text-anchor="middle" class="status" fill="#d5dfed">PLANNED</text>
+    <text x="22" y="93" class="code">CKS</text>
+    <text x="22" y="123" class="name">Practical security</text>
+    <text x="22" y="154" class="copy">Cluster hardening</text>
+    <text x="22" y="178" class="copy">Supply-chain security</text>
+    <text x="22" y="202" class="copy">Runtime detection</text>
+  </g>
+
+  <!-- Explanation uses rows, never columns, to prevent text collisions -->
+  <g transform="translate(70 466)">
+    <rect width="1260" height="490" rx="26" fill="#091d3a" stroke="#3a567d" stroke-width="1.5"/>
+    <text x="34" y="50" class="section">How the journey works</text>
+
+    <g transform="translate(34 82)">
+      <rect width="1192" height="90" rx="16" fill="#102b50"/>
+      <circle cx="45" cy="45" r="23" fill="#5bd1ff"/>
+      <path d="M34 45l7 7 15-17" fill="none" stroke="#07162f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="84" y="36" class="row-title">Learn and practise</text>
+      <text x="84" y="64" class="row-copy">Use curriculum-mapped notes, hands-on labs, validation scripts, timed drills, and mock exams.</text>
+    </g>
+
+    <g transform="translate(34 188)">
+      <rect width="1192" height="90" rx="16" fill="#102b50"/>
+      <circle cx="45" cy="45" r="23" fill="#7fb0ff"/>
+      <text x="45" y="52" text-anchor="middle" class="step">5</text>
+      <text x="84" y="36" class="row-title">Pass every Kubernetes certification</text>
+      <text x="84" y="64" class="row-copy">Kubestronaut requires KCNA, CKAD, CKA, KCSA, and CKS—not an alternative combination of CNCF exams.</text>
+    </g>
+
+    <g transform="translate(34 294)">
+      <rect width="1192" height="90" rx="16" fill="#102b50"/>
+      <circle cx="45" cy="45" r="23" fill="#b88cff"/>
+      <path d="M45 31v15l10 7" fill="none" stroke="#07162f" stroke-width="4" stroke-linecap="round"/>
+      <text x="84" y="36" class="row-title">Keep all five credentials active together</text>
+      <text x="84" y="64" class="row-copy">Plan certification dates and renewals so no required credential expires before recognition.</text>
+    </g>
+
+    <g transform="translate(34 400)">
+      <rect width="1192" height="58" rx="16" fill="#172f50" stroke="#765da1"/>
+      <text x="24" y="36" class="row-copy">CARE helps with renewal: CKAD/CKA can renew KCNA; CKS can renew KCSA and align CKA validity.</text>
+    </g>
+  </g>
+
+  <g transform="translate(70 993)">
+    <text x="0" y="0" class="note">Suggested study order: KCNA → CKAD → CKA → KCSA → CKS</text>
+    <text x="0" y="29" class="note">CKS builds on CKA-level administration. Repository labels show content maturity, not personal exam status.</text>
+    <text x="0" y="58" class="note">Always verify current requirements with CNCF and Linux Foundation before booking an exam.</text>
+  </g>
+</svg>

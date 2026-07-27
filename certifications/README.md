@@ -1,15 +1,19 @@
 # Certifications
 
-This directory contains certification preparation materials for Kubernetes certifications
-offered by the Cloud Native Computing Foundation (CNCF) and the Linux Foundation.
+This directory contains preparation material for the five Kubernetes
+certifications required for CNCF Kubestronaut recognition.
+
+Start with the central [Kubestronaut learning path](kubestronaut/).
 
 ## Tracks
 
-| Certification | Status      | Directory           |
-|---------------|-------------|---------------------|
-| CKAD          | In Progress | [ckad/](ckad/)      |
-| CKA           | Planned     | [cka/](cka/)        |
-| CKS           | Planned     | [cks/](cks/)        |
+| Certification | Focus | Status | Directory |
+|---------------|-------|--------|-----------|
+| KCNA | Cloud-native foundations | Foundation | [kcna/](kcna/) |
+| CKAD | Kubernetes applications | In Progress | [ckad/](ckad/) |
+| CKA | Cluster administration | Planned | [cka/](cka/) |
+| KCSA | Security foundations | Foundation | [kcsa/](kcsa/) |
+| CKS | Practical Kubernetes security | Planned | [cks/](cks/) |
 
 ## General Advice
 
@@ -18,6 +22,14 @@ offered by the Cloud Native Computing Foundation (CNCF) and the Linux Foundation
 - Set up shell aliases and autocompletion before the exam
 - Read each question carefully and manage time strictly
 - Use `kubectl explain` to check resource field definitions
+- Never use or publish recalled live exam questions
+
+## Source of Truth
+
+The [official CNCF curriculum repository](https://github.com/cncf/curriculum)
+and Linux Foundation exam documentation are the source of truth. Repository
+material should include a last-verified date when it describes mutable exam or
+program policy.
 
 > **Disclaimer:** This repository does not guarantee exam success and is not affiliated
 > with the Linux Foundation or CNCF. All certification trademarks belong to their respective owners.

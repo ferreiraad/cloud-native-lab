@@ -1,0 +1,93 @@
+---
+site_name: Cloud Native Lab
+site_description: Hands-on learning paths for CNCF Kubernetes certifications and Kubestronaut preparation
+site_url: https://ferreiraad.github.io/cloud-native-lab/
+repo_url: https://github.com/ferreiraad/cloud-native-lab
+repo_name: ferreiraad/cloud-native-lab
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+strict: true
+exclude_docs: |
+  architecture/README.md
+  commands/README.md
+  notes/README.md
+  resources/README.md
+  udemy/
+
+theme:
+  name: material
+  language: en
+  icon:
+    logo: material/kubernetes
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.indexes
+    - navigation.path
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Certifications:
+      - Overview: certifications/index.md
+      - Kubestronaut: certifications/kubestronaut.md
+      - KCNA: certifications/kcna.md
+      - CKAD: certifications/ckad.md
+      - CKA: certifications/cka.md
+      - KCSA: certifications/kcsa.md
+      - CKS: certifications/cks.md
+  - Study Resources:
+      - Overview: study-resources.md
+      - Cheatsheets:
+          - kubectl: cheatsheets/kubectl.md
+          - Linux: cheatsheets/linux.md
+          - Docker: cheatsheets/docker.md
+          - Go: cheatsheets/go.md
+      - Kubernetes troubleshooting: troubleshooting/kubernetes.md
+      - Cloud-native glossary: glossary/cloud-native-glossary.md
+  - Project:
+      - Roadmap: roadmap.md
+      - Contributing: contributing.md
+      - Diagram index: diagrams/index.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+plugins:
+  - search
+
+extra_css:
+  - stylesheets/extra.css
+
+copyright: Cloud Native Lab documentation — Apache-2.0

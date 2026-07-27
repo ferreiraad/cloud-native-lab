@@ -45,6 +45,7 @@ bin/
 .env.*
 !.env.example
 *.local
+.venv-docs/
 
 # Kubernetes temporary outputs
 *.kubeconfig
@@ -82,3 +83,4 @@ temp/
 _output/
 build/
 release/
+site/

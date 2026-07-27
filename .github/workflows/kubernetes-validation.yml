@@ -31,12 +31,39 @@ jobs:
           curl -sSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz \
             | tar -xz -C /usr/local/bin
 
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+
+      - name: Install Kustomize
+        run: |
+          curl -sSL https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh \
+            | bash
+          sudo install kustomize /usr/local/bin/kustomize
+
       - name: Validate manifests
         run: |
-          find kubernetes-labs certifications -name '*.yaml' -o -name '*.yml' \
-            | grep -v '.github' \
+          find kubernetes-labs certifications \
+            \( -name '*.yaml' -o -name '*.yml' \) \
+            | grep -v '/helm/' \
+            | grep -v '/clusters/kind/kind-config.yaml$' \
+            | grep -v '/kustomization.yaml$' \
             | xargs kubeconform \
-              -kubernetes-version 1.30.0 \
+              -kubernetes-version 1.35.0 \
               -strict \
               -summary \
               -ignore-missing-schemas
+
+      - name: Validate rendered Helm charts
+        run: |
+          find kubernetes-labs -name Chart.yaml | while read -r chart_file; do
+            helm template "$(dirname "$chart_file")" \
+              | kubeconform -kubernetes-version 1.35.0 -strict -summary
+          done
+
+      - name: Validate rendered Kustomize directories
+        run: |
+          find kubernetes-labs -name kustomization.yaml \
+            | while read -r kustomization_file; do
+              kustomize build "$(dirname "$kustomization_file")" \
+                | kubeconform -kubernetes-version 1.35.0 -strict -summary
+            done

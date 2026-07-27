@@ -22,18 +22,23 @@ SEARCH_DIRS=(
   "certifications"
 )
 
-KUBERNETES_VERSION="${KUBERNETES_VERSION:-1.30.0}"
+KUBERNETES_VERSION="${KUBERNETES_VERSION:-1.35.0}"
 ERRORS=0
 
 echo "==> Validating Kubernetes manifests..."
 echo "    Search directories: ${SEARCH_DIRS[*]}"
 echo ""
 
-# Collect YAML files
-mapfile -t YAML_FILES < <(
+# Collect YAML files without mapfile, which is unavailable in macOS Bash 3.2.
+YAML_FILES=()
+while IFS= read -r file; do
+  YAML_FILES+=("${file}")
+done < <(
   find "${SEARCH_DIRS[@]/#/${REPO_ROOT}/}" \
-    -name '*.yaml' -o -name '*.yml' 2>/dev/null \
-    | grep -v '.github' \
+    \( -name '*.yaml' -o -name '*.yml' \) 2>/dev/null \
+    | grep -v '/helm/' \
+    | grep -v '/clusters/kind/kind-config.yaml$' \
+    | grep -v '/kustomization.yaml$' \
     | sort
 )
 
@@ -54,6 +59,32 @@ if command -v kubeconform >/dev/null 2>&1; then
     -ignore-missing-schemas \
     "${YAML_FILES[@]}"; then
     ERRORS=$((ERRORS + 1))
+  fi
+
+  if command -v helm >/dev/null 2>&1; then
+    while IFS= read -r chart_file; do
+      chart_dir="$(dirname "${chart_file}")"
+      echo "--- Rendering Helm chart: ${chart_dir#${REPO_ROOT}/}"
+      if ! helm template "${chart_dir}" | kubeconform \
+        -kubernetes-version "${KUBERNETES_VERSION}" \
+        -strict -summary -ignore-missing-schemas; then
+        ERRORS=$((ERRORS + 1))
+      fi
+    done < <(find "${REPO_ROOT}/kubernetes-labs" -name Chart.yaml | sort)
+  fi
+
+  if command -v kustomize >/dev/null 2>&1; then
+    while IFS= read -r kustomization_file; do
+      kustomization_dir="$(dirname "${kustomization_file}")"
+      echo "--- Rendering Kustomize directory: ${kustomization_dir#${REPO_ROOT}/}"
+      if ! kustomize build "${kustomization_dir}" | kubeconform \
+        -kubernetes-version "${KUBERNETES_VERSION}" \
+        -strict -summary -ignore-missing-schemas; then
+        ERRORS=$((ERRORS + 1))
+      fi
+    done < <(
+      find "${REPO_ROOT}/kubernetes-labs" -name kustomization.yaml | sort
+    )
   fi
 elif command -v kubectl >/dev/null 2>&1; then
   echo "--- kubeconform not found. Using kubectl dry-run..."

@@ -3,7 +3,7 @@
 This roadmap tracks the planned phases for the cloud-native-lab repository.
 Status markers indicate current progress. Items are subject to change.
 
-## Phase 1: Repository Foundation
+## Phase 1: Repository and Kubestronaut Foundation
 
 **Status:** In Progress
 
@@ -18,9 +18,24 @@ Status markers indicate current progress. Items are subject to change.
 - [x] Initial CKAD lab structure
 - [x] Initial Kubernetes general labs
 - [x] Documentation templates and cheatsheets
+- [x] Central Kubestronaut learning path
+- [x] KCNA and KCSA track foundations
+- [x] Accessible Kubestronaut journey diagram
 - [ ] Complete CKAD lab stubs for all sub-domains
 
-## Phase 2: CKAD Preparation
+## Phase 2: KCNA Preparation
+
+**Status:** Planned
+
+- [ ] Record the current official curriculum and domain weights
+- [ ] Map every curriculum objective to repository material
+- [ ] Complete Kubernetes and container foundation notes
+- [ ] Complete cloud-native architecture and CNCF landscape notes
+- [ ] Complete networking, storage, observability, and delivery notes
+- [ ] Add scenario-based review questions
+- [ ] Add two timed mock exams and explained solutions
+
+## Phase 3: CKAD Preparation
 
 **Status:** Planned
 
@@ -33,7 +48,7 @@ Status markers indicate current progress. Items are subject to change.
 - [ ] Mock exam scenarios
 - [ ] Exam strategy and cheatsheet
 
-## Phase 3: CKA Preparation
+## Phase 4: CKA Preparation
 
 **Status:** Planned
 
@@ -45,7 +60,31 @@ Status markers indicate current progress. Items are subject to change.
 - [ ] Troubleshooting (node, workload, network debugging)
 - [ ] Security basics (RBAC, certificates, kubeconfig)
 
-## Phase 4: Go and Kubernetes APIs
+## Phase 5: KCSA Preparation
+
+**Status:** Planned
+
+- [ ] Record the current official curriculum and domain weights
+- [ ] Map every curriculum objective to repository material
+- [ ] Complete cloud-native and Kubernetes security notes
+- [ ] Complete identity, workload, network, and data security notes
+- [ ] Complete supply-chain, monitoring, and compliance notes
+- [ ] Add scenario-based review questions
+- [ ] Add two timed mock exams and explained solutions
+
+## Phase 6: CKS Preparation
+
+**Status:** Planned
+
+- [ ] Cluster hardening
+- [ ] System hardening
+- [ ] Minimise microservice vulnerabilities
+- [ ] Supply chain security
+- [ ] Monitoring, logging and runtime security
+- [ ] Fault-injection security scenarios
+- [ ] Two timed mock exams and readiness checklist
+
+## Phase 7: Go and Kubernetes APIs
 
 **Status:** Planned
 
@@ -56,7 +95,7 @@ Status markers indicate current progress. Items are subject to change.
 - [ ] Metrics exporters (Prometheus client)
 - [ ] CLI utilities using cobra/urfave
 
-## Phase 5: Operators and Custom Resources
+## Phase 8: Operators and Custom Resources
 
 **Status:** Planned
 
@@ -69,7 +108,7 @@ Status markers indicate current progress. Items are subject to change.
 - [ ] Packaging and release process
 - [ ] Operator lifecycle (OLM basics)
 
-## Phase 6: GitOps, Observability and Security
+## Phase 9: GitOps, Observability and Security
 
 **Status:** Planned
 
@@ -82,16 +121,16 @@ Status markers indicate current progress. Items are subject to change.
 - [ ] Supply-chain security (Cosign, SBOM, Syft)
 - [ ] Runtime security (Falco)
 
-## Phase 7: CKS Preparation
+## Phase 10: Kubestronaut Readiness and Maintenance
 
 **Status:** Planned
 
-- [ ] Cluster hardening
-- [ ] System hardening
-- [ ] Minimise microservice vulnerabilities
-- [ ] Supply chain security
-- [ ] Monitoring, logging and runtime security
-- [ ] Mock exam scenarios
+- [ ] Verify all five tracks against the current official curricula
+- [ ] Complete full-track readiness review
+- [ ] Record certification dates privately
+- [ ] Confirm all five certifications are active simultaneously
+- [ ] Review CARE renewal relationships
+- [ ] Follow CNCF onboarding and Standards of Excellence
 
 ---
 
