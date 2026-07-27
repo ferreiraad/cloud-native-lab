@@ -1,0 +1,39 @@
+---
+name: Kubernetes Manifest Validation
+
+on:
+  push:
+    paths:
+      - "kubernetes-labs/**/*.yaml"
+      - "kubernetes-labs/**/*.yml"
+      - "certifications/**/*.yaml"
+      - "certifications/**/*.yml"
+  pull_request:
+    paths:
+      - "kubernetes-labs/**/*.yaml"
+      - "kubernetes-labs/**/*.yml"
+      - "certifications/**/*.yaml"
+      - "certifications/**/*.yml"
+
+jobs:
+  validate:
+    name: Validate Kubernetes Manifests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz \
+            | tar -xz -C /usr/local/bin
+
+      - name: Validate manifests
+        run: |
+          find kubernetes-labs certifications -name '*.yaml' -o -name '*.yml' \
+            | grep -v '.github' \
+            | xargs kubeconform \
+              -kubernetes-version 1.30.0 \
+              -strict \
+              -summary \
+              -ignore-missing-schemas

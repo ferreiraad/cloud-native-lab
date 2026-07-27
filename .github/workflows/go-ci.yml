@@ -1,0 +1,61 @@
+---
+name: Go CI
+
+on:
+  push:
+    paths:
+      - "**/*.go"
+      - "**/go.mod"
+      - "**/go.sum"
+  pull_request:
+    paths:
+      - "**/*.go"
+      - "**/go.mod"
+      - "**/go.sum"
+
+jobs:
+  go-ci:
+    name: Go CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go-labs/kubernetes-client/list-pods/go.mod
+          cache: true
+
+      - name: Find Go modules
+        id: find-modules
+        run: |
+          modules=$(find . -name 'go.mod' -not -path '*/vendor/*' | xargs -I{} dirname {})
+          echo "modules=${modules}" >> "$GITHUB_OUTPUT"
+
+      - name: Check formatting
+        run: |
+          find . -name '*.go' -not -path '*/vendor/*' | while read -r file; do
+            if ! gofmt -l "$file" | grep -q .; then
+              :
+            else
+              echo "File is not formatted: $file"
+              exit 1
+            fi
+          done
+
+      - name: Run go vet
+        run: |
+          find . -name 'go.mod' -not -path '*/vendor/*' | while read -r modfile; do
+            dir=$(dirname "$modfile")
+            echo "Running go vet in ${dir}..."
+            (cd "$dir" && go vet ./...)
+          done
+
+      - name: Run tests
+        run: |
+          find . -name 'go.mod' -not -path '*/vendor/*' | while read -r modfile; do
+            dir=$(dirname "$modfile")
+            echo "Running tests in ${dir}..."
+            (cd "$dir" && go test ./...)
+          done
