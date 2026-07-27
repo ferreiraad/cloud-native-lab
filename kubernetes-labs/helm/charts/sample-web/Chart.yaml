@@ -1,0 +1,14 @@
+---
+apiVersion: v2
+name: sample-web
+description: A sample Helm chart for a web application
+type: application
+version: 0.1.0
+appVersion: "1.27.0"
+keywords:
+  - web
+  - nginx
+  - sample
+maintainers:
+  - name: cloud-native-lab
+home: https://github.com/ferreiraad/cloud-native-lab

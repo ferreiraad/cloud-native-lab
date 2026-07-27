@@ -1,0 +1,6 @@
+# Docker ignore file
+bin/
+*.log
+.env
+.git/
+README.md

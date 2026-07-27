@@ -1,0 +1,66 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: ckad-config
+data:
+  APP_ENV: development
+  LOG_LEVEL: debug
+  MAX_CONNECTIONS: "100"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+  namespace: ckad-config
+type: Opaque
+stringData:
+  DB_PASSWORD: REPLACE_ME_DO_NOT_USE_IN_PRODUCTION
+  API_KEY: REPLACE_ME_DO_NOT_USE_IN_PRODUCTION
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-demo
+  namespace: ckad-config
+  labels:
+    app: config-demo
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command:
+        - /bin/sh
+        - -c
+        - |
+          echo "APP_ENV=${APP_ENV}"
+          echo "LOG_LEVEL=${LOG_LEVEL}"
+          echo "MAX_CONNECTIONS=${MAX_CONNECTIONS}"
+          echo "DB_PASSWORD is set: $([ -n "${DB_PASSWORD}" ] && echo yes || echo no)"
+          sleep 3600
+      envFrom:
+        - configMapRef:
+            name: app-config
+      env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DB_PASSWORD
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 50m
+          memory: 32Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000
+        capabilities:
+          drop:
+            - ALL
+  restartPolicy: Never
