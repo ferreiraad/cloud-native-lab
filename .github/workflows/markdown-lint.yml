@@ -9,6 +9,9 @@ on:
     paths:
       - "**/*.md"
 
+permissions:
+  contents: read
+
 jobs:
   markdown-lint:
     name: Lint Markdown

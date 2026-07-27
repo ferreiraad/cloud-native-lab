@@ -13,6 +13,9 @@ on:
       - "**/*.yml"
       - ".yamllint.yml"
 
+permissions:
+  contents: read
+
 jobs:
   yaml-lint:
     name: Lint YAML
