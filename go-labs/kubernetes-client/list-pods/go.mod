@@ -1,8 +1,6 @@
 module github.com/ferreiraad/cloud-native-lab/go-labs/kubernetes-client/list-pods
 
-go 1.22.0
-
-toolchain go1.24.13
+go 1.25.0
 
 require (
 	k8s.io/apimachinery v0.30.2
@@ -33,7 +31,7 @@ require (
 	golang.org/x/oauth2 v0.10.0 // indirect
 	golang.org/x/sys v0.18.0 // indirect
 	golang.org/x/term v0.18.0 // indirect
-	golang.org/x/text v0.14.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 	golang.org/x/time v0.3.0 // indirect
 	google.golang.org/appengine v1.6.7 // indirect
 	google.golang.org/protobuf v1.33.0 // indirect
